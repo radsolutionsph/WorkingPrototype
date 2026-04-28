@@ -18,6 +18,12 @@ public class AppDbContext : DbContext
     public DbSet<Expense>           Expenses           => Set<Expense>();
     public DbSet<AppUser>           AppUsers           => Set<AppUser>();
     public DbSet<UserSession>       UserSessions       => Set<UserSession>();
+    public DbSet<Store>             Stores             => Set<Store>();
+    public DbSet<TaxGroup>          TaxGroups          => Set<TaxGroup>();
+    public DbSet<FuelGrade>         FuelGrades         => Set<FuelGrade>();
+    public DbSet<Department>        Departments        => Set<Department>();
+    public DbSet<FamilyClass>       FamilyClasses      => Set<FamilyClass>();
+    public DbSet<Register>          Registers          => Set<Register>();
 
     protected override void OnModelCreating(ModelBuilder m)
     {
@@ -30,6 +36,14 @@ public class AppDbContext : DbContext
         m.Entity<AppUser>().HasIndex(u => u.Email).IsUnique();
         m.Entity<AppUser>().HasIndex(u => u.Username).IsUnique();
         m.Entity<UserSession>().HasIndex(s => s.TokenHash).IsUnique();
+        m.Entity<TaxGroup>().HasIndex(x => x.Code).IsUnique();
+        m.Entity<FuelGrade>().HasIndex(x => x.Code).IsUnique();
+        m.Entity<Department>().HasIndex(x => x.Code).IsUnique();
+        m.Entity<FamilyClass>().HasIndex(x => new { x.CodeType, x.UserValue }).IsUnique();
+        m.Entity<Register>().HasIndex(x => new { x.StoreId, x.RegisterNo }).IsUnique();
+        m.Entity<Register>()
+            .HasOne(r => r.Store).WithMany(s => s.Registers)
+            .HasForeignKey(r => r.StoreId).OnDelete(DeleteBehavior.Cascade);
 
         m.Entity<UserSession>()
             .HasOne(s => s.User).WithMany(u => u.Sessions)

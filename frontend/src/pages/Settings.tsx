@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { useTheme, useT } from '../theme';
 import { Card, Btn, Input, Sel, SectionTitle, ICONS, Ico } from '../components/ui';
+import { loadCompany, saveCompany } from '../companyStore';
 
 export default function Settings() {
   const t = useT();
   const { theme, toggle } = useTheme();
-  const [company, setCompany] = useState({ name: 'WorkingPrototype Inc.', address: '42 Commerce Blvd, Makati City', phone: '+63-2-8555-0100', email: 'admin@workingprototype.com', tax_id: 'TIN-000-000-000', website: 'www.workingprototype.com' });
+  const [company, setCompany] = useState(loadCompany());
   const [prefs, setPrefs]     = useState({ currency: 'PHP', default_tax: '12', date_format: 'en-PH', fiscal_year_start: '01' });
   const [saved, setSaved]     = useState(false);
 
-  const save = () => { setSaved(true); setTimeout(() => setSaved(false), 2000); };
+  const save = () => { saveCompany(company); setSaved(true); setTimeout(() => setSaved(false), 2000); };
 
   return (
     <div>

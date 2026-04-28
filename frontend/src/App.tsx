@@ -12,12 +12,15 @@ import Purchasing from './pages/Purchasing';
 import Users      from './pages/Users';
 import Reports    from './pages/Reports';
 import Settings   from './pages/Settings';
+import StorePage  from './pages/Store';
+import ChatBot    from './components/ChatBot';
 
 const NAV = [
   { id: 'dashboard',  label: 'Dashboard',    icon: ICONS.home,    group: '' },
   { id: 'inventory',  label: 'Inventory',     icon: ICONS.box,     group: 'Operations' },
   { id: 'customers',  label: 'Customers',     icon: ICONS.users,   group: 'Operations' },
   { id: 'sales',      label: 'Sales',         icon: ICONS.file,    group: 'Operations' },
+  { id: 'store',      label: 'Store',         icon: ICONS.package, group: 'Operations' },
   { id: 'finance',    label: 'Finance',       icon: ICONS.dollar,  group: 'Business' },
   { id: 'purchasing', label: 'Purchasing',    icon: ICONS.truck,   group: 'Business' },
   { id: 'reports',    label: 'Reports',       icon: ICONS.bar,     group: 'Business' },
@@ -27,13 +30,15 @@ const NAV = [
 
 const PAGES: Record<string, React.FC> = {
   dashboard: Dashboard, inventory: Inventory, customers: Customers,
-  sales: Sales, finance: Finance, purchasing: Purchasing,
+  sales: Sales, store: StorePage, finance: Finance, purchasing: Purchasing,
   reports: Reports, users: Users, settings: Settings,
 };
 
 function Layout({ user, onLogout }: { user: any; onLogout: () => void }) {
   const [page, setPage]       = useState('dashboard');
+  const [navTick, setNavTick] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const goto = (id: string) => { setPage(id); setNavTick(n => n + 1); };
   const { theme, toggle }     = useTheme();
   const t                     = useT();
   const Page                  = PAGES[page] || Dashboard;
@@ -66,7 +71,7 @@ function Layout({ user, onLogout }: { user: any; onLogout: () => void }) {
               {NAV.filter(n => n.group === group).map(item => {
                 const active = page === item.id;
                 return (
-                  <button key={item.id} onClick={() => setPage(item.id)} style={{
+                  <button key={item.id} onClick={() => goto(item.id)} style={{
                     width: '100%', display: 'flex', alignItems: 'center', gap: 9, padding: '9px 12px',
                     marginBottom: 1, borderRadius: 7, border: 'none', cursor: 'pointer', textAlign: 'left',
                     background: active ? `${t.amber}16` : 'transparent',
@@ -166,9 +171,11 @@ function Layout({ user, onLogout }: { user: any; onLogout: () => void }) {
 
         {/* Page content */}
         <div style={{ flex: 1, overflow: 'auto', padding: 24 }}>
-          <Page />
+          <Page key={`${page}-${navTick}`} />
         </div>
       </div>
+
+      <ChatBot />
     </div>
   );
 }

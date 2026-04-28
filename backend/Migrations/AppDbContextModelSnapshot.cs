@@ -172,6 +172,63 @@ namespace WorkingPrototypeApi.Migrations
                     b.ToTable("customers");
                 });
 
+            modelBuilder.Entity("WorkingPrototypeApi.Models.Department", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsTaxable")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_taxable");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("ReportingGroup")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("reporting_group");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_departments");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_departments_code");
+
+                    b.ToTable("departments");
+                });
+
             modelBuilder.Entity("WorkingPrototypeApi.Models.Expense", b =>
                 {
                     b.Property<int>("Id")
@@ -225,6 +282,117 @@ namespace WorkingPrototypeApi.Migrations
                         .HasName("pk_expenses");
 
                     b.ToTable("expenses");
+                });
+
+            modelBuilder.Entity("WorkingPrototypeApi.Models.FamilyClass", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CodeType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("code_type");
+
+                    b.Property<string>("Comments")
+                        .HasMaxLength(90)
+                        .HasColumnType("character varying(90)")
+                        .HasColumnName("comments");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("description");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("UserValue")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)")
+                        .HasColumnName("user_value");
+
+                    b.HasKey("Id")
+                        .HasName("pk_family_classes");
+
+                    b.HasIndex("CodeType", "UserValue")
+                        .IsUnique()
+                        .HasDatabaseName("ix_family_classes_code_type_user_value");
+
+                    b.ToTable("family_classes");
+                });
+
+            modelBuilder.Entity("WorkingPrototypeApi.Models.FuelGrade", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("Color")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("color");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<int?>("Octane")
+                        .HasColumnType("integer")
+                        .HasColumnName("octane");
+
+                    b.Property<decimal?>("PricePerGallon")
+                        .HasColumnType("decimal(10,4)")
+                        .HasColumnName("price_per_gallon");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_fuel_grades");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_fuel_grades_code");
+
+                    b.ToTable("fuel_grades");
                 });
 
             modelBuilder.Entity("WorkingPrototypeApi.Models.Invoice", b =>
@@ -537,6 +705,138 @@ namespace WorkingPrototypeApi.Migrations
                     b.ToTable("purchase_order_items");
                 });
 
+            modelBuilder.Entity("WorkingPrototypeApi.Models.Register", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CommPort")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("comm_port");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("DcrPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("dcr_path");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("FileNamePattern")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("file_name_pattern");
+
+                    b.Property<string>("IpAddress")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("ip_address");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTime?>("LastPullAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_pull_at");
+
+                    b.Property<int?>("LineSpeed")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_speed");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("notes");
+
+                    b.Property<string>("OutboundPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("outbound_path");
+
+                    b.Property<string>("Parity")
+                        .HasMaxLength(1)
+                        .HasColumnType("character varying(1)")
+                        .HasColumnName("parity");
+
+                    b.Property<string>("PullTimePeriod")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("pull_time_period");
+
+                    b.Property<string>("PullTimeSet")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("pull_time_set");
+
+                    b.Property<string>("PullType")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("pull_type");
+
+                    b.Property<string>("RegisterClass")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("register_class");
+
+                    b.Property<int>("RegisterNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("register_no");
+
+                    b.Property<string>("RegisterPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("register_path");
+
+                    b.Property<int>("StoreId")
+                        .HasColumnType("integer")
+                        .HasColumnName("store_id");
+
+                    b.Property<string>("UpdateSalesFrom")
+                        .HasMaxLength(1)
+                        .HasColumnType("character varying(1)")
+                        .HasColumnName("update_sales_from");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<bool>("UsesThirdPartyInterfaceForXmlFiles")
+                        .HasColumnType("boolean")
+                        .HasColumnName("uses_third_party_interface_for_xml_files");
+
+                    b.Property<string>("WayneRegisterType")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("wayne_register_type");
+
+                    b.Property<string>("XmlVersion")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("xml_version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_registers");
+
+                    b.HasIndex("StoreId", "RegisterNo")
+                        .IsUnique()
+                        .HasDatabaseName("ix_registers_store_id_register_no");
+
+                    b.ToTable("registers");
+                });
+
             modelBuilder.Entity("WorkingPrototypeApi.Models.StockMovement", b =>
                 {
                     b.Property<int>("Id")
@@ -581,6 +881,295 @@ namespace WorkingPrototypeApi.Migrations
                         .HasDatabaseName("ix_stock_movements_product_id");
 
                     b.ToTable("stock_movements");
+                });
+
+            modelBuilder.Entity("WorkingPrototypeApi.Models.Store", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("address");
+
+                    b.Property<string>("AllowRegisterMarkUpsDown")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("allow_register_mark_ups_down");
+
+                    b.Property<int?>("AtmFundIdealBalance")
+                        .HasColumnType("integer")
+                        .HasColumnName("atm_fund_ideal_balance");
+
+                    b.Property<decimal>("CalculatedTankVarianceTolerance")
+                        .HasColumnType("decimal(18,6)")
+                        .HasColumnName("calculated_tank_variance_tolerance");
+
+                    b.Property<string>("City")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("city");
+
+                    b.Property<string>("CommissionCalculationMethod")
+                        .IsRequired()
+                        .HasMaxLength(1)
+                        .HasColumnType("character varying(1)")
+                        .HasColumnName("commission_calculation_method");
+
+                    b.Property<bool>("ConsAllowNegativeCommission")
+                        .HasColumnType("boolean")
+                        .HasColumnName("cons_allow_negative_commission");
+
+                    b.Property<decimal>("ConsCentsPerGallonRate")
+                        .HasColumnType("decimal(18,6)")
+                        .HasColumnName("cons_cents_per_gallon_rate");
+
+                    b.Property<bool>("ConsEnableCommission")
+                        .HasColumnType("boolean")
+                        .HasColumnName("cons_enable_commission");
+
+                    b.Property<string>("Country")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("country");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("CustomerChargesItem")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("customer_charges_item");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("District")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("district");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(65)
+                        .HasColumnType("character varying(65)")
+                        .HasColumnName("email");
+
+                    b.Property<string>("EndOfDayCustomer")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("end_of_day_customer");
+
+                    b.Property<string>("Fax")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("fax");
+
+                    b.Property<string>("FuelDiscountItem")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("fuel_discount_item");
+
+                    b.Property<string>("GrossFuelSalesMetric")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("gross_fuel_sales_metric");
+
+                    b.Property<string>("HandheldDeviceCostBasis")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("handheld_device_cost_basis");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsConsignmentStore")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_consignment_store");
+
+                    b.Property<int>("LastShiftNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("last_shift_number");
+
+                    b.Property<DateTime?>("LastShiftOpenDate")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_shift_open_date");
+
+                    b.Property<string>("LocationName")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("location_name");
+
+                    b.Property<bool>("LoyaltySponsorRollbackPpg")
+                        .HasColumnType("boolean")
+                        .HasColumnName("loyalty_sponsor_rollback_ppg");
+
+                    b.Property<int>("MaximumPluNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("maximum_plu_number");
+
+                    b.Property<string>("MopForCashTransactions")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("mop_for_cash_transactions");
+
+                    b.Property<string>("MopForCustomerCharges")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("mop_for_customer_charges");
+
+                    b.Property<bool>("NoEffectOnDeposit")
+                        .HasColumnType("boolean")
+                        .HasColumnName("no_effect_on_deposit");
+
+                    b.Property<bool>("NonLoyaltySponsorRollbackPpg")
+                        .HasColumnType("boolean")
+                        .HasColumnName("non_loyalty_sponsor_rollback_ppg");
+
+                    b.Property<int>("NumberOfShiftsInADay")
+                        .HasColumnType("integer")
+                        .HasColumnName("number_of_shifts_in_aday");
+
+                    b.Property<string>("OverShortItem")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("over_short_item");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(13)
+                        .HasColumnType("character varying(13)")
+                        .HasColumnName("phone");
+
+                    b.Property<string>("PosRegister1")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("pos_register1");
+
+                    b.Property<string>("PosRegister2")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("pos_register2");
+
+                    b.Property<string>("ProcessPaymentsToDealersAsCommission")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("process_payments_to_dealers_as_commission");
+
+                    b.Property<string>("ProcessPaymentsToDealersAsFuel")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("process_payments_to_dealers_as_fuel");
+
+                    b.Property<string>("Region")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("region");
+
+                    b.Property<string>("RegisterEndOfDayDataEntry")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("register_end_of_day_data_entry");
+
+                    b.Property<bool>("ReimburseLineItemDiscount")
+                        .HasColumnType("boolean")
+                        .HasColumnName("reimburse_line_item_discount");
+
+                    b.Property<bool>("ReimburseReceiptLevelDiscount")
+                        .HasColumnType("boolean")
+                        .HasColumnName("reimburse_receipt_level_discount");
+
+                    b.Property<string>("ReportDepartmentsAt")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("report_departments_at");
+
+                    b.Property<string>("ScheduleEveryCommissionMonthly")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("schedule_every_commission_monthly");
+
+                    b.Property<string>("ScheduleEveryCommissionWeekly")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("schedule_every_commission_weekly");
+
+                    b.Property<string>("ScheduleEveryFuelMonthly")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("schedule_every_fuel_monthly");
+
+                    b.Property<string>("ScheduleEveryFuelWeekly")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("schedule_every_fuel_weekly");
+
+                    b.Property<string>("SettleCommissionPaymentsToDealers")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("settle_commission_payments_to_dealers");
+
+                    b.Property<string>("SettleFuelPaymentsToDealers")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("settle_fuel_payments_to_dealers");
+
+                    b.Property<string>("State")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("state");
+
+                    b.Property<string>("StateCode")
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("state_code");
+
+                    b.Property<string>("StateSalesTax")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("state_sales_tax");
+
+                    b.Property<bool>("StopWhenCalculatedTankVarianceIsOutOfTolerance")
+                        .HasColumnType("boolean")
+                        .HasColumnName("stop_when_calculated_tank_variance_is_out_of_tolerance");
+
+                    b.Property<string>("StoreNo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("store_no");
+
+                    b.Property<bool>("Treat7DigitUpcsAsPlus")
+                        .HasColumnType("boolean")
+                        .HasColumnName("treat7_digit_upcs_as_plus");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("Website")
+                        .HasMaxLength(65)
+                        .HasColumnType("character varying(65)")
+                        .HasColumnName("website");
+
+                    b.Property<string>("ZipCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("zip_code");
+
+                    b.HasKey("Id")
+                        .HasName("pk_stores");
+
+                    b.ToTable("stores");
                 });
 
             modelBuilder.Entity("WorkingPrototypeApi.Models.Supplier", b =>
@@ -651,6 +1240,58 @@ namespace WorkingPrototypeApi.Migrations
                         .HasName("pk_suppliers");
 
                     b.ToTable("suppliers");
+                });
+
+            modelBuilder.Entity("WorkingPrototypeApi.Models.TaxGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<decimal>("Rate")
+                        .HasColumnType("decimal(6,3)")
+                        .HasColumnName("rate");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_tax_groups");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_tax_groups_code");
+
+                    b.ToTable("tax_groups");
                 });
 
             modelBuilder.Entity("WorkingPrototypeApi.Models.UserSession", b =>
@@ -769,6 +1410,18 @@ namespace WorkingPrototypeApi.Migrations
                     b.Navigation("PurchaseOrder");
                 });
 
+            modelBuilder.Entity("WorkingPrototypeApi.Models.Register", b =>
+                {
+                    b.HasOne("WorkingPrototypeApi.Models.Store", "Store")
+                        .WithMany("Registers")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_registers__stores_store_id");
+
+                    b.Navigation("Store");
+                });
+
             modelBuilder.Entity("WorkingPrototypeApi.Models.StockMovement", b =>
                 {
                     b.HasOne("WorkingPrototypeApi.Models.Product", "Product")
@@ -820,6 +1473,11 @@ namespace WorkingPrototypeApi.Migrations
             modelBuilder.Entity("WorkingPrototypeApi.Models.PurchaseOrder", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("WorkingPrototypeApi.Models.Store", b =>
+                {
+                    b.Navigation("Registers");
                 });
 
             modelBuilder.Entity("WorkingPrototypeApi.Models.Supplier", b =>

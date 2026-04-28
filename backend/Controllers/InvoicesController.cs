@@ -15,7 +15,7 @@ public class InvoicesController(AppDbContext db) : ControllerBase
         [FromQuery(Name = "customer_id")] int? customerId,
         [FromQuery] string? search)
     {
-        var q = db.Invoices.Include(i => i.Customer).Include(i => i.Items).ThenInclude(ii => ii.Product).AsQueryable();
+        var q = db.Invoices.AsQueryable();
 
         if (!string.IsNullOrEmpty(status)) q = q.Where(i => i.Status == status);
         if (customerId.HasValue) q = q.Where(i => i.CustomerId == customerId);
@@ -25,15 +25,38 @@ public class InvoicesController(AppDbContext db) : ControllerBase
             q = q.Where(i => i.InvoiceNumber.ToLower().Contains(s) || i.Customer.Name.ToLower().Contains(s));
         }
 
-        return Ok(await q.OrderByDescending(i => i.CreatedAt).ToListAsync());
+        var rows = await q.OrderByDescending(i => i.CreatedAt).Select(i => new
+        {
+            i.Id, i.InvoiceNumber, i.CustomerId,
+            Customer = new { i.Customer.Id, i.Customer.Name, i.Customer.Email, i.Customer.Phone },
+            i.Subtotal, i.TaxRate, i.TaxAmount, i.Total, i.Status,
+            i.IssueDate, i.DueDate, i.PaidDate, i.Notes, i.CreatedAt,
+            Items = i.Items.Select(ii => new
+            {
+                ii.Id, ii.InvoiceId, ii.ProductId,
+                Product = new { ii.Product.Id, ii.Product.Sku, ii.Product.Name, ii.Product.Unit, ii.Product.SellPrice },
+                ii.Quantity, ii.UnitPrice, ii.Total,
+            }),
+        }).ToListAsync();
+        return Ok(rows);
     }
 
     [HttpGet("{id}")]
     public async Task<IActionResult> Show(int id)
     {
-        var invoice = await db.Invoices
-            .Include(i => i.Customer).Include(i => i.Items).ThenInclude(ii => ii.Product)
-            .FirstOrDefaultAsync(i => i.Id == id);
+        var invoice = await db.Invoices.Where(i => i.Id == id).Select(i => new
+        {
+            i.Id, i.InvoiceNumber, i.CustomerId,
+            Customer = new { i.Customer.Id, i.Customer.Name, i.Customer.Email, i.Customer.Phone },
+            i.Subtotal, i.TaxRate, i.TaxAmount, i.Total, i.Status,
+            i.IssueDate, i.DueDate, i.PaidDate, i.Notes, i.CreatedAt,
+            Items = i.Items.Select(ii => new
+            {
+                ii.Id, ii.InvoiceId, ii.ProductId,
+                Product = new { ii.Product.Id, ii.Product.Sku, ii.Product.Name, ii.Product.Unit, ii.Product.SellPrice },
+                ii.Quantity, ii.UnitPrice, ii.Total,
+            }),
+        }).FirstOrDefaultAsync();
         return invoice is null ? NotFound() : Ok(invoice);
     }
 
@@ -106,10 +129,20 @@ public class InvoicesController(AppDbContext db) : ControllerBase
         await db.SaveChangesAsync();
         await tx.CommitAsync();
 
-        await db.Entry(invoice).Reference(i => i.Customer).LoadAsync();
-        await db.Entry(invoice).Collection(i => i.Items).LoadAsync();
-
-        return CreatedAtAction(nameof(Show), new { id = invoice.Id }, invoice);
+        return CreatedAtAction(nameof(Show), new { id = invoice.Id },
+            await db.Invoices.Where(i => i.Id == invoice.Id).Select(i => new
+            {
+                i.Id, i.InvoiceNumber, i.CustomerId,
+                Customer = new { i.Customer.Id, i.Customer.Name, i.Customer.Email, i.Customer.Phone },
+                i.Subtotal, i.TaxRate, i.TaxAmount, i.Total, i.Status,
+                i.IssueDate, i.DueDate, i.PaidDate, i.Notes, i.CreatedAt,
+                Items = i.Items.Select(ii => new
+                {
+                    ii.Id, ii.InvoiceId, ii.ProductId,
+                    Product = new { ii.Product.Id, ii.Product.Sku, ii.Product.Name, ii.Product.Unit, ii.Product.SellPrice },
+                    ii.Quantity, ii.UnitPrice, ii.Total,
+                }),
+            }).FirstAsync());
     }
 
     [HttpPatch("{id}/status")]
@@ -118,14 +151,14 @@ public class InvoicesController(AppDbContext db) : ControllerBase
         var allowed = new[] { "draft", "sent", "paid", "overdue", "cancelled" };
         if (!allowed.Contains(dto.Status)) return BadRequest(new { message = "Invalid status" });
 
-        var invoice = await db.Invoices.Include(i => i.Customer).Include(i => i.Items).FirstOrDefaultAsync(i => i.Id == id);
+        var invoice = await db.Invoices.FirstOrDefaultAsync(i => i.Id == id);
         if (invoice is null) return NotFound();
 
         invoice.Status = dto.Status;
         if (dto.Status == "paid") invoice.PaidDate = DateOnly.FromDateTime(DateTime.UtcNow);
 
         await db.SaveChangesAsync();
-        return Ok(invoice);
+        return Ok(new { invoice.Id, invoice.Status, invoice.PaidDate });
     }
 
     [HttpDelete("{id}")]

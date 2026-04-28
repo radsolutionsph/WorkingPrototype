@@ -27,7 +27,10 @@ async function req<T>(path: string, opts?: RequestInit): Promise<T> {
   }
   if (!res.ok) {
     const body = await res.json().catch(() => ({ message: res.statusText }));
-    throw new Error(body.message || `Error ${res.status}`);
+    const msg = body.message || body.title || `Error ${res.status}`;
+    const err = new Error(msg) as any;
+    if (body.errors) err.fieldErrors = body.errors;
+    throw err;
   }
   if (res.status === 204) return undefined as T;
   return res.json();
@@ -121,6 +124,72 @@ export const authApi = {
   logout:         () => req<any>('/auth/logout', { method: 'POST' }),
   me:             () => req<any>('/auth/me'),
   changePassword: (currentPassword: string, newPassword: string) => req<any>('/auth/change-password', { method: 'POST', body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }) }),
+};
+
+// Registers
+export const registerApi = {
+  list:    (p?: Record<string, string>) => req<any[]>(`/registers${q(p)}`),
+  get:     (id: number)                 => req<any>(`/registers/${id}`),
+  classes: ()                           => req<string[]>('/registers/classes'),
+  create:  (d: any)                     => req<any>('/registers', { method: 'POST', body: JSON.stringify(d) }),
+  update:  (id: number, d: any)         => req<any>(`/registers/${id}`, { method: 'PUT', body: JSON.stringify(d) }),
+  toggle:  (id: number)                 => req<any>(`/registers/${id}/toggle`, { method: 'PATCH' }),
+  delete:  (id: number)                 => req<any>(`/registers/${id}`, { method: 'DELETE' }),
+};
+
+// Tax Groups
+export const taxGroupApi = {
+  list:   (p?: Record<string, string>) => req<any[]>(`/tax-groups${q(p)}`),
+  get:    (id: number)                 => req<any>(`/tax-groups/${id}`),
+  create: (d: any)                     => req<any>('/tax-groups', { method: 'POST', body: JSON.stringify(d) }),
+  update: (id: number, d: any)         => req<any>(`/tax-groups/${id}`, { method: 'PUT', body: JSON.stringify(d) }),
+  toggle: (id: number)                 => req<any>(`/tax-groups/${id}/toggle`, { method: 'PATCH' }),
+  delete: (id: number)                 => req<any>(`/tax-groups/${id}`, { method: 'DELETE' }),
+};
+
+// Fuel Grades
+export const fuelGradeApi = {
+  list:   (p?: Record<string, string>) => req<any[]>(`/fuel-grades${q(p)}`),
+  get:    (id: number)                 => req<any>(`/fuel-grades/${id}`),
+  create: (d: any)                     => req<any>('/fuel-grades', { method: 'POST', body: JSON.stringify(d) }),
+  update: (id: number, d: any)         => req<any>(`/fuel-grades/${id}`, { method: 'PUT', body: JSON.stringify(d) }),
+  toggle: (id: number)                 => req<any>(`/fuel-grades/${id}/toggle`, { method: 'PATCH' }),
+  delete: (id: number)                 => req<any>(`/fuel-grades/${id}`, { method: 'DELETE' }),
+};
+
+// Departments
+export const departmentApi = {
+  list:   (p?: Record<string, string>) => req<any[]>(`/departments${q(p)}`),
+  get:    (id: number)                 => req<any>(`/departments/${id}`),
+  create: (d: any)                     => req<any>('/departments', { method: 'POST', body: JSON.stringify(d) }),
+  update: (id: number, d: any)         => req<any>(`/departments/${id}`, { method: 'PUT', body: JSON.stringify(d) }),
+  toggle: (id: number)                 => req<any>(`/departments/${id}/toggle`, { method: 'PATCH' }),
+  delete: (id: number)                 => req<any>(`/departments/${id}`, { method: 'DELETE' }),
+};
+
+// Family & Class
+export const familyClassApi = {
+  list:   (p?: Record<string, string>) => req<any[]>(`/family-class${q(p)}`),
+  get:    (id: number)                 => req<any>(`/family-class/${id}`),
+  types:  ()                           => req<string[]>('/family-class/types'),
+  create: (d: any)                     => req<any>('/family-class', { method: 'POST', body: JSON.stringify(d) }),
+  update: (id: number, d: any)         => req<any>(`/family-class/${id}`, { method: 'PUT', body: JSON.stringify(d) }),
+  delete: (id: number)                 => req<any>(`/family-class/${id}`, { method: 'DELETE' }),
+};
+
+// Stores
+export const storeApi = {
+  list:   (p?: Record<string, string>) => req<any[]>(`/stores${q(p)}`),
+  get:    (id: number)                 => req<any>(`/stores/${id}`),
+  create: (d: any)                     => req<any>('/stores', { method: 'POST', body: JSON.stringify(d) }),
+  update: (id: number, d: any)         => req<any>(`/stores/${id}`, { method: 'PUT', body: JSON.stringify(d) }),
+  delete: (id: number)                 => req<any>(`/stores/${id}`, { method: 'DELETE' }),
+};
+
+// Chat
+export const chatApi = {
+  send: (messages: { role: 'user' | 'assistant'; content: string }[]) =>
+    req<{ message: string }>('/chat', { method: 'POST', body: JSON.stringify({ messages }) }),
 };
 
 // Reports
